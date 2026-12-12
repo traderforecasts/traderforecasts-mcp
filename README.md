@@ -31,7 +31,7 @@ During the public beta a [free account](https://traderforecasts.com/membership-c
 signed-in connector. One question usually needs 1-3 lookups. Current limits and details:
 [traderforecasts.com/ai-trading-assistant](https://traderforecasts.com/ai-trading-assistant/).
 
-Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers?search=com.traderforecasts) as
+Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/?q=com.traderforecasts) as
 `com.traderforecasts/ai-trading-assistant` ([server.json](server.json)).
 
 Transport: streamable HTTP (JSON-RPC). Authentication for the signed-in address: OAuth 2.1 with PKCE and
