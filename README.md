@@ -12,8 +12,9 @@
 ---
 
 The TraderForecasts connector lets Claude or ChatGPT answer questions from the data published on
-[traderforecasts.com](https://traderforecasts.com): backtested trading strategies, pattern-matching price
-forecasts, forecast accuracy and signal changes for stocks, ETFs, indices, forex, commodities and crypto.
+[traderforecasts.com](https://traderforecasts.com): the best backtested trading strategies for an index, a market
+or a single symbol, the best forecasts by expected change, accuracy and confidence, and signal changes for
+stocks, ETFs, indices, forex, commodities and crypto.
 Every answer includes the date of the data and a link to the full page on the website.
 
 It is a hosted (remote) [Model Context Protocol](https://modelcontextprotocol.io) server. There is nothing to
@@ -39,9 +40,10 @@ All tools are read-only.
 
 | Tool | What it returns |
 |---|---|
+| `find_best_strategies` | The best backtested strategies across an index (S&P 500, Nasdaq 100, Dow Jones, FTSE 100, DAX, CAC 40) or a market (crypto, forex, commodities, ETFs, indices) in one lookup: the strongest result per symbol that made money and beat buy & hold over the same period, and the strategies that were profitable on the most members |
 | `get_strategy_backtests` | Backtest results of trading strategies on one symbol, simulated on past data with commission and slippage: win rate, profit factor, net result, max drawdown, Sharpe ratio, number of trades, and buy & hold over the same period for comparison |
 | `get_forecast` | Latest forecast of one symbol for 1 week, 1 month and 3 months: expected change, model confidence, historical accuracy of these forecasts, signal and rank |
-| `screen_forecasts` | Symbols filtered by signal (bullish / bearish / neutral), minimum historical accuracy and asset type, sorted by expected change or rank |
+| `screen_forecasts` | The best forecasts list: symbols ranked by expected change, historical accuracy and confidence together (or by expected change), filtered by signal, minimum accuracy, asset type or index |
 | `get_signal_changes` | Symbols whose forecast signal changed since the previous update (for example Neutral -> Bullish) |
 | `list_symbols` | The available symbols, optionally filtered by ticker or name |
 | `explain_methodology` | How the forecasts, accuracy figures and backtests are produced, and what they do not mean |
@@ -76,17 +78,28 @@ Step-by-step pictures and troubleshooting: [traderforecasts.com/ai-trading-assis
 
 ## Example questions
 
-- "How did trading strategies do on NVIDIA in backtests?"
-- "Show the strategy backtests for Caterpillar sorted by profit factor."
-- "What is the 1-month forecast for Apple according to TraderForecasts?"
-- "Which stocks have a bullish forecast with the highest expected change?"
-- "How accurate were the TraderForecasts forecasts for Microsoft?"
-- "Which stocks changed their forecast signal recently?"
+Best strategies
+
+- "Which trading strategies worked best on DAX stocks?"
+- "What are the best backtested strategies for crypto?"
+- "Which strategy beat buy & hold on Bitcoin according to TraderForecasts?"
+- "Which strategies worked best on gold, and how did they compare with buy & hold?"
+
+Best forecasts
+
+- "Which stocks have the best forecasts right now, by expected change, accuracy and confidence?"
+- "Which S&P 500 stocks have the best forecasts with an accuracy above 60%?"
+
+More
+
+- "Which forecasts changed their signal recently?"
+- "How does TraderForecasts produce its forecasts and backtests?"
 
 ## What it can and cannot do
 
-It can answer from TraderForecasts' own models and backtests, show the date of the data, link to the full
-forecast or backtest page, and compare symbols, horizons and strategies.
+It can find the best backtested strategies for an index, a market or one symbol, list the best forecasts by
+expected change, accuracy and confidence, show the date of the data, link to the full page, and compare symbols,
+horizons and strategies.
 
 It cannot give buy or sell recommendations, place orders or connect to a broker, show live prices, guarantee
 results, or change your account. It only reads published data.
@@ -94,7 +107,7 @@ results, or change your account. It only reads published data.
 ## On the website
 
 - [Trading strategies](https://traderforecasts.com/trading-strategies/), for example [RSI](https://traderforecasts.com/trading-strategy/rsi/)
-- [Best strategy per symbol](https://traderforecasts.com/best-strategy/), for example [Bitcoin](https://traderforecasts.com/best-strategy/btc-usd-bitcoin/) or [Apple](https://traderforecasts.com/best-strategy/aapl-apple/)
+- [Best strategies](https://traderforecasts.com/best-strategy/) per index, for example [DAX](https://traderforecasts.com/best-strategy/for/dax/) or [crypto](https://traderforecasts.com/best-strategy/for/crypto/), and per symbol, for example [Bitcoin](https://traderforecasts.com/best-strategy/btc-usd-bitcoin/) or [Apple](https://traderforecasts.com/best-strategy/aapl-apple/)
 - [Backtests by market](https://traderforecasts.com/backtests/), for example [S&P 500](https://traderforecasts.com/backtests/sp-500/)
 - [Forecasts](https://traderforecasts.com/forecasts/), for example [Apple, 1 month](https://traderforecasts.com/forecast/aapl-apple/1-month/)
 - [Methodology](https://traderforecasts.com/methodology/) · [FAQ](https://traderforecasts.com/faq/)
