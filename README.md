@@ -80,7 +80,7 @@ Step-by-step pictures and troubleshooting: [traderforecasts.com/ai-trading-assis
 
 Best strategies
 
-- "Which trading strategies worked best on DAX stocks?"
+- "Which trading strategies worked best on S&P 500 stocks?"
 - "What are the best backtested strategies for crypto?"
 - "Which strategy beat buy & hold on Bitcoin according to TraderForecasts?"
 - "Which strategies worked best on gold, and how did they compare with buy & hold?"
