@@ -34,6 +34,8 @@ signed-in connector. One question usually needs 1-3 lookups. Current limits and 
 Listed in the [official MCP Registry](https://registry.modelcontextprotocol.io/?q=com.traderforecasts) as
 `com.traderforecasts/ai-trading-assistant` ([server.json](server.json)).
 
+[![TraderForecasts AI Trading Assistant — listed on Serverdex](https://serverdex.io/brand/badge.svg)](https://serverdex.io/server/com-traderforecasts-ai-trading-assistant?utm_source=badge)
+
 Transport: streamable HTTP (JSON-RPC). Authentication for the signed-in address: OAuth 2.1 with PKCE and
 dynamic client registration; Claude and ChatGPT start the sign-in by themselves.
 
